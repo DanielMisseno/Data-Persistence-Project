@@ -11,7 +11,20 @@ namespace UI
 {
     public class UIStartMenu : MonoBehaviour
     {
+        public GameObject menuUI;
+        public GameObject scoreRankUI;
+        public TMP_Text bestScoreText;
         public TMP_Text validationNameMessage;
+
+        public void Start()
+        {
+            var bestScore = GameManager.Instance ? GameManager.Instance.ScoreRank.BestScore : null;
+
+            if (bestScore == null) return;
+
+            bestScoreText.text = $"Best score : {bestScore.playerName} : {bestScore.score}";
+            bestScoreText.gameObject.SetActive(true);
+        }
 
         public void OnStartButtonClick()
         {
@@ -21,6 +34,18 @@ namespace UI
                 return;
             }
             SceneManager.LoadScene(1);
+        }
+
+        public void OnRankButtonClick()
+        {
+            menuUI.SetActive(false);
+            scoreRankUI.SetActive(true);
+        }
+
+        public void OnCloseRankButtonClick()
+        {
+            menuUI.SetActive(true);
+            scoreRankUI.SetActive(false);
         }
 
         public void OnQuitButtonClick()

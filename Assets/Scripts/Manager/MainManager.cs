@@ -11,6 +11,7 @@ namespace Manager
         public int lineCount = 6;
         public Rigidbody ball;
 
+        public Text bestScoreText;
         public Text scoreText;
         public GameObject gameOverText;
 
@@ -48,6 +49,7 @@ namespace Manager
             var pointCountArray = new [] {1,1,2,2,5,5};
 
             AddPoint(0);
+            UpdateBestScoreText();
 
             for (var i = 0; i < lineCount; ++i)
             {
@@ -91,8 +93,27 @@ namespace Manager
             scoreText.text = $"{GameManager.Instance.PlayerName} Score : {_points}";
         }
 
+        private void UpdateBestScoreText()
+        {
+            var bestScore = GameManager.Instance ? GameManager.Instance.ScoreRank.BestScore : null;
+
+            if (bestScore == null)
+            {
+                bestScoreText.gameObject.SetActive(false);
+                return;
+            }
+            bestScoreText.gameObject.SetActive(true);
+            bestScoreText.text = $"Best Score : {bestScore.playerName} : {bestScore.score}";
+        }
+
         public void GameOver()
         {
+            if (GameManager.Instance)
+            {
+                GameManager.Instance.SaveScore(_points);
+                UpdateBestScoreText();
+            }
+
             _gameOver = true;
             gameOverText.SetActive(true);
         }
