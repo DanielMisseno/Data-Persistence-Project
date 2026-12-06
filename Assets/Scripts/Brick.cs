@@ -1,43 +1,41 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
 public class Brick : MonoBehaviour
 {
-    public UnityEvent<int> onDestroyed;
-    
-    public int PointValue;
+    private static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
+    public int pointValue;
 
-    void Start()
+    public UnityEvent<int> onDestroyed;
+
+    private void Start()
     {
         var renderer = GetComponentInChildren<Renderer>();
+        var block = new MaterialPropertyBlock();
 
-        MaterialPropertyBlock block = new MaterialPropertyBlock();
-        switch (PointValue)
+        switch (pointValue)
         {
             case 1 :
-                block.SetColor("_BaseColor", Color.green);
+                block.SetColor(BaseColor, Color.green);
                 break;
             case 2:
-                block.SetColor("_BaseColor", Color.yellow);
+                block.SetColor(BaseColor, Color.yellow);
                 break;
             case 5:
-                block.SetColor("_BaseColor", Color.blue);
+                block.SetColor(BaseColor, Color.blue);
                 break;
             default:
-                block.SetColor("_BaseColor", Color.red);
+                block.SetColor(BaseColor, Color.red);
                 break;
         }
         renderer.SetPropertyBlock(block);
     }
 
-    private void OnCollisionEnter(Collision other)
+    private void OnCollisionEnter()
     {
-        onDestroyed.Invoke(PointValue);
-        
-        //slight delay to be sure the ball have time to bounce
+        onDestroyed.Invoke(pointValue);
+
+        // slight delay to be sure the ball have time to bounce
         Destroy(gameObject, 0.2f);
     }
 }

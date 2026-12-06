@@ -1,21 +1,19 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem; // MIGRATED: New Input System namespace
 
 public class Paddle : MonoBehaviour
 {
-    public float Speed = 2.0f;
-    public float MaxMovement = 2.0f;
+    public float speed = 2.0f;
+    public float maxMovement = 2.0f;
 
     // MIGRATED: InputAction replaces Input.GetAxis("Horizontal")
-    private InputAction m_MoveAction;
+    private InputAction _moveAction;
 
     // MIGRATED: build a 1D axis composite (A/D + Left/Right arrows) equivalent to the "Horizontal" axis
-    void Awake()
+    private void Awake()
     {
-        m_MoveAction = new InputAction("Move", InputActionType.Value);
-        m_MoveAction.AddCompositeBinding("1DAxis")
+        _moveAction = new InputAction("Move");
+        _moveAction.AddCompositeBinding("1DAxis")
             .With("Negative", "<Keyboard>/a")
             .With("Negative", "<Keyboard>/leftArrow")
             .With("Positive", "<Keyboard>/d")
@@ -23,35 +21,29 @@ public class Paddle : MonoBehaviour
     }
 
     // MIGRATED: enable the action while the component is active
-    void OnEnable()
+    private void OnEnable()
     {
-        m_MoveAction.Enable();
+        _moveAction.Enable();
     }
 
     // MIGRATED: disable the action when the component is inactive
-    void OnDisable()
+    private void OnDisable()
     {
-        m_MoveAction.Disable();
-    }
-
-    // Start is called before the first frame update
-    void Start()
-    {
-
+        _moveAction.Disable();
     }
 
     // Update is called once per frame
-    void Update()
+    private void Update()
     {
-        float input = m_MoveAction.ReadValue<float>(); // MIGRATED: was Input.GetAxis("Horizontal")
+        var input = _moveAction.ReadValue<float>(); // MIGRATED: was Input.GetAxis("Horizontal")
 
-        Vector3 pos = transform.position;
-        pos.x += input * Speed * Time.deltaTime;
+        var pos = transform.position;
+        pos.x += input * speed * Time.deltaTime;
 
-        if (pos.x > MaxMovement)
-            pos.x = MaxMovement;
-        else if (pos.x < -MaxMovement)
-            pos.x = -MaxMovement;
+        if (pos.x > maxMovement)
+            pos.x = maxMovement;
+        else if (pos.x < -maxMovement)
+            pos.x = -maxMovement;
 
         transform.position = pos;
     }
